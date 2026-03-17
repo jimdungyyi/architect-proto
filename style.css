@@ -1,0 +1,367 @@
+/* =========================================
+   💡 전역 변수 (색상 관리 최적화)
+========================================= */
+:root {
+    --bg-dark: #0a0a0c;
+    --bg-deep: #050507;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a5;
+    --text-dark: #1a1a1a;
+    --accent-green: #4CAF50;
+    --hud-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 기본 초기화 및 폰트 설정 */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark); 
+    color: var(--text-main);
+    font-family: 'Pretendard', sans-serif;
+    overflow-x: hidden;
+}
+
+/* -----------------------------------
+   섹션 1: 히어로 영역
+----------------------------------- */
+.hero-section {
+    position: relative; height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+}
+
+.gnb {
+    position: absolute; top: 0; left: 0; width: 100%;
+    padding: 24px 40px; display: flex; justify-content: space-between; align-items: center;
+    z-index: 100; opacity: 0;
+    animation: fadeDown 1s ease forwards; animation-delay: 0.5s;
+}
+
+.gnb-logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; cursor: pointer; }
+.gnb-menu { display: flex; align-items: center; gap: 24px; }
+.gnb-link { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 1rem; font-weight: 500; transition: color 0.3s ease; }
+.gnb-link:hover { color: var(--text-main); }
+.gnb-button {
+    padding: 10px 20px; background-color: var(--text-main); color: var(--bg-dark);
+    text-decoration: none; font-size: 0.95rem; font-weight: 600; border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+.gnb-button:hover { background-color: #e0e0e0; }
+
+@keyframes fadeDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-bg-video {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+    object-fit: cover; z-index: 0; filter: brightness(1.1) saturate(1.2);
+}
+
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+    background: linear-gradient(to bottom, rgba(10, 10, 12, 0.2) 0%, rgba(10, 10, 12, 0.8) 100%); z-index: 1;
+}
+
+.hero-bg-grid {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px; z-index: 2; 
+}
+
+.hero-glow {
+    position: absolute; bottom: -20%; left: 50%; transform: translateX(-50%); width: 80vw; height: 50vh;
+    background: radial-gradient(ellipse at center, rgba(40, 50, 80, 0.4) 0%, rgba(10, 10, 12, 0) 70%); z-index: 3;
+}
+
+.hero-content { position: relative; z-index: 10; padding: 0 20px; }
+
+/* =========================================
+   💡 공지사항 띠배너 (GNB 아래 배치 & 반투명 블러)
+========================================= */
+.top-announcement {
+    position: absolute;
+    top: 80px; /* 🚨 GNB 높이(약 80px)만큼 아래로 내림! */
+    left: 0; 
+    width: 100%;
+    height: 36px; 
+    
+    /* 🚨 딥다크 블랙 대신 반투명하게 설정해서 뒤의 배경 영상이 살짝 비치게 만듦 */
+    background-color: rgba(5, 5, 7, 0.4); 
+    backdrop-filter: blur(8px); /* 고급스러운 유리 질감 (블러) */
+    
+    border-top: 1px solid rgba(255, 255, 255, 0.08); /* 위아래 모두 얇고 투명한 테두리 */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+    z-index: 150; 
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.marquee-container {
+    display: flex;
+    width: max-content;
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    /* 🚨 30초 동안 왼쪽으로 스르륵 흘러가는 애니메이션 (숫자를 줄이면 빨라짐) */
+    animation: marqueeScroll 30s linear infinite; 
+    white-space: nowrap;
+}
+
+.marquee-track span {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7); /* 하얀 느낌이면서 눈이 안 아픈 부드러운 톤 */
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.marquee-track .divider {
+    color: var(--accent-green); /* 초록색으로 하이테크 느낌 한 방울 */
+    margin: 0 40px;
+    opacity: 0.5;
+}
+
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* -----------------------------------
+   💡 히어로 영역 텍스트 (PC 화면 최적화)
+----------------------------------- */
+.kicker {
+    font-size: 3.5rem; /* 🚨 기존 1.4rem에서 압도적인 크기로 대폭 확대! (메인 카피 역할) */
+    font-weight: 800; /* 더 단단하고 눈에 띄게 두께 강화 */
+    color: #ffffff; /* 기존의 반투명을 빼고 쨍한 완전 흰색으로 변경 */
+    letter-spacing: -0.02em; 
+    margin-bottom: 12px;
+    opacity: 0; 
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    word-break: keep-all; /* 단어가 예쁘게 유지되도록 설정 */
+}
+
+.giant-title {
+    font-size: 6.5vw; /* 🚨 기존 12vw에서 절반 가까이 축소! (서브 로고 역할로 강등) */
+    font-weight: 900; 
+    line-height: 1; 
+    letter-spacing: -0.02em; 
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #b0c4de 100%);
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(60, 130, 255, 0.5)); /* 글자가 작아진 만큼 그림자도 살짝 가볍게 조절 */
+    opacity: 0; 
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sub-title {
+    font-size: 1.2rem; font-weight: 400; line-height: 1.6; color: var(--text-muted); margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cta-button {
+    position: relative; padding: 16px 32px; font-size: 1rem; font-weight: 600; color: var(--text-main);
+    background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px;
+    cursor: pointer; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0; animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cta-button::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); transition: left 0.5s ease;
+}
+
+.cta-button:hover {
+    background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-3px); box-shadow: 0 10px 20px rgba(60, 130, 255, 0.2);
+}
+.cta-button:hover::before { left: 150%; transition: left 0.7s ease; }
+
+.scroll-indicator {
+    position: absolute; bottom: 40px; left: 0; width: 100%; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.mouse { width: 24px; height: 36px; border: 2px solid var(--hud-color); border-radius: 12px; position: relative; }
+.wheel { width: 2px; height: 6px; background-color: var(--text-main); border-radius: 2px; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); animation: scrollWheel 2s infinite; }
+.scroll-text { font-size: 0.75rem; color: var(--hud-color); letter-spacing: 0.1em; text-transform: uppercase; }
+
+@keyframes fadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes scrollWheel { 0% { transform: translate(-50%, 0); opacity: 1; } 100% { transform: translate(-50%, 12px); opacity: 0; } }
+
+.hud-elements {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 20; opacity: 0; animation: fadeUp 2s ease forwards;
+}
+.hud-line { position: absolute; width: 30px; height: 30px; border-color: rgba(255, 255, 255, 0.2); border-style: solid; }
+.top-left { top: 30px; left: 30px; border-width: 2px 0 0 2px; }
+.top-right { top: 30px; right: 30px; border-width: 2px 2px 0 0; }
+.bottom-left { bottom: 30px; left: 30px; border-width: 0 0 2px 2px; }
+.bottom-right { bottom: 30px; right: 30px; border-width: 0 2px 2px 0; }
+.hud-text { position: absolute; font-family: 'Courier New', Courier, monospace; font-size: 0.75rem; color: var(--hud-color); letter-spacing: 0.1em; }
+.text-tl { top: 80px; left: 40px; } .text-tr { top: 80px; right: 40px; } .text-bl { bottom: 40px; left: 40px; } .text-br { bottom: 40px; right: 40px; } 
+
+.blink { color: var(--accent-green); animation: blinker 2s linear infinite; }
+@keyframes blinker { 50% { opacity: 0.2; } }
+
+/* =========================================
+   💡 고담 브릿지 섹션
+========================================= */
+.gotham-statement-section {
+    background-color: var(--bg-deep); min-height: 40vh; 
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; 
+    padding: 10vh 20px 0; position: relative; z-index: 30; 
+}
+.statement-wrapper { width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; }
+.statement-header {
+    width: 100%; display: flex; justify-content: space-between; padding: 0 20px; margin-bottom: 50px; 
+    font-size: 0.85rem; font-weight: 500; color: rgba(255, 255, 255, 0.3); letter-spacing: 0.15em;
+}
+.statement-text { font-size: 5.5rem; font-weight: 700; color: var(--text-main); text-align: center; line-height: 1.1; letter-spacing: -0.04em; }
+
+/* =========================================
+   💡 영상 쇼케이스 섹션 
+========================================= */
+.video-showcase-section {
+    background-color: var(--bg-deep); margin-top: -10vh; height: 150vh; position: relative; z-index: 20;
+}
+.showcase-sticky-wrapper { position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.showcase-container {
+    position: relative; width: 70vw; height: 35vh; border-radius: 40px; 
+    overflow: hidden; filter: brightness(0.4); will-change: width, height, border-radius, filter; 
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.9); transition: none !important; 
+}
+.showcase-video { width: 100%; height: 100%; object-fit: cover; }
+.showcase-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(5, 5, 7, 0.95) 0%, rgba(5, 5, 7, 0.1) 40%, transparent 100%);
+}
+.showcase-text {
+    position: absolute; bottom: 50px; left: 60px; z-index: 10; opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.showcase-container.is-full .showcase-text { opacity: 1; transform: translateY(0); }
+.showcase-text h3 { font-size: 2.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+.showcase-text p { font-size: 1.15rem; color: var(--text-muted); letter-spacing: -0.01em; }
+
+/* =========================================
+   💡 모델 쇼케이스 섹션 (OpenAI 오마주)
+========================================= */
+.models-showcase-section {
+    background-color: var(--bg-deep); padding: 100px 4vw 200px; 
+    display: flex; flex-direction: column; align-items: center;
+}
+.models-header { text-align: center; margin-bottom: 80px; }
+.models-title { font-size: 1.25rem; font-weight: 400; color: var(--text-muted); line-height: 1.6; letter-spacing: -0.01em; }
+.models-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; width: 100%; max-width: 1500px; }
+
+.model-card {
+    border-radius: 32px; height: 750px; padding: 70px 60px; 
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden; color: var(--text-dark);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); 
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease; z-index: 1;
+}
+
+.model-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; z-index: -1;
+    filter: blur(80px); animation: rotateMesh 20s linear infinite;
+}
+
+.card-main::before { background: conic-gradient(from 0deg, #ff9a9e, #fecfef, #a1c4fd, #ffc3a0, #ff9a9e); }
+.card-mini::before { background: conic-gradient(from 180deg, #a1c4fd, #c2e9fb, #e0c3fc, #fbc2eb, #a1c4fd); }
+
+@keyframes rotateMesh { 100% { transform: rotate(360deg); } }
+
+.model-name { font-size: 3.2rem; font-weight: 600; margin-bottom: 24px; letter-spacing: -0.03em; }
+.model-specs p { font-size: 1.05rem; line-height: 1.6; color: rgba(0, 0, 0, 0.85); margin: 0; letter-spacing: -0.01em; }
+
+.model-btn-wrapper { opacity: 1; display: block; margin-top: 10px; }
+.model-btn {
+    display: inline-flex; align-items: center; background-color: #000000; color: var(--text-main);
+    text-decoration: none; padding: 14px 28px; border-radius: 40px; font-size: 0.95rem; font-weight: 600;
+    margin-top: 24px; transition: background-color 0.3s ease; 
+}
+.model-btn span { margin-left: 8px; font-size: 1.2rem; transition: transform 0.3s ease; }
+
+.model-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+.model-btn:hover span { transform: translateX(4px); }
+
+/* =========================================
+   🚀 7번 기획: 시스템 부팅 시퀀스
+========================================= */
+.boot-sequence {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #08080a; z-index: 9999; 
+    display: flex; align-items: center; justify-content: flex-start; padding-left: 8vw; 
+    animation: hideBoot 0.1s forwards; animation-delay: 1.0s;
+}
+.boot-terminal { font-family: 'Courier New', Courier, monospace; font-size: 1.1rem; color: var(--accent-green); line-height: 2; }
+.boot-text { opacity: 0; animation: typeLine 0s forwards; }
+.text-1 { animation-delay: 0.1s; } .text-2 { animation-delay: 0.25s; } .text-3 { animation-delay: 0.4s; } .text-4 { animation-delay: 0.55s; color: var(--text-main); font-weight: bold; } 
+
+.boot-flash {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--text-main); opacity: 0; pointer-events: none; 
+    animation: flashBang 0.4s ease-out forwards; animation-delay: 0.8s; 
+}
+
+@keyframes typeLine { to { opacity: 1; } }
+@keyframes flashBang { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hideBoot { to { opacity: 0; visibility: hidden; } }
+
+/* 애니메이션 공통 클래스 및 딜레이 처리 */
+.reveal-item { opacity: 0; transform: translateY(20px); filter: blur(10px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-item.active { opacity: 1; transform: translateY(0); filter: blur(0); }
+.gotham-statement-section .reveal-item.active { transition-duration: 1.5s; transition-delay: 0.2s; }
+
+.kicker { animation-delay: 1.0s; } .giant-title { animation-delay: 1.2s; } .gnb { animation-delay: 1.3s; }
+.sub-title { animation-delay: 1.5s; } .cta-button { animation-delay: 1.7s; } .hud-elements { animation-delay: 2.0s; } .scroll-indicator { animation-delay: 2.2s; }
+
+/* =========================================
+   📱 모바일 반응형 (찌꺼기 제거 완료)
+========================================= */
+@media (max-width: 768px) {
+    .gnb { padding: 20px 24px; } .gnb-logo { font-size: 1.2rem; } .gnb-link { display: none; } .gnb-button { padding: 8px 16px; font-size: 0.85rem; }
+    .hero-section { align-items: flex-start; }
+    .hero-content { text-align: left; width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 90px 0 24px; }
+
+    .kicker, .sub-title { word-break: keep-all; border-left: 2px solid rgba(255, 255, 255, 0.4); padding-left: 16px; }
+    .kicker { font-size: 1rem; margin-bottom: 24px; } .sub-title { font-size: 0.9rem; margin-bottom: 40px; }
+    .cta-button { align-self: flex-start; margin-left: 18px; padding: 12px 24px; font-size: 0.9rem; }
+
+    .giant-title {
+        position: absolute; right: 15px; top: 0; bottom: 0; margin: auto; height: max-content; writing-mode: vertical-rl; 
+        animation: fadeUpRotate 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 1.2s; 
+        font-size: 12vh; letter-spacing: 0.02em; line-height: 1; color: rgba(255, 255, 255, 0.9); background: none; -webkit-text-fill-color: rgba(255, 255, 255, 0.9); filter: none;
+    }
+    @keyframes fadeUpRotate { 0% { opacity: 0; transform: rotate(180deg) translateY(-40px); } 100% { opacity: 1; transform: rotate(180deg) translateY(0); } }
+
+    .hud-line { width: 20px; height: 20px; }
+    .top-left, .top-right, .bottom-left, .bottom-right { top: 16px; left: 16px; bottom: auto; right: auto; }
+    .top-right { left: auto; right: 16px; } .bottom-left { top: auto; bottom: 16px; } .bottom-right { top: auto; bottom: 16px; left: auto; right: 16px; }
+    .hud-text { font-size: 0.65rem; } .text-tl { top: 50px; left: 24px; } .text-tr { display: none; } .text-bl { bottom: 20px; left: 24px; } .text-br { bottom: 20px; right: 24px; }
+
+    .models-showcase-section { padding: 80px 20px 120px; }
+    .models-title { font-size: 1rem; word-break: keep-all; }
+    .models-wrapper { grid-template-columns: 1fr; gap: 24px; }
+    .model-card { height: 550px; padding: 40px 30px; border-radius: 24px; }
+    .model-name { font-size: 2.2rem; }
+    .model-card::before { filter: blur(50px); } 
+
+    .hero-bg-video { object-position: 85% center; }
+    .hero-overlay { background: linear-gradient(to right, rgba(10, 10, 12, 0.8) 0%, rgba(10, 10, 12, 0.5) 50%, rgba(10, 10, 12, 0.1) 100%); }
+
+    .statement-header { padding: 0 10px; margin-bottom: 30px; font-size: 0.7rem; }
+    .statement-header span:nth-child(2) { display: none; }
+    .statement-text { font-size: 2.8rem; word-break: keep-all; }
+    
+    .showcase-container { width: 90%; height: 60vh; border-radius: 20px; }
+    .showcase-text { left: 24px; bottom: 30px; }
+    .showcase-text h3 { font-size: 1.8rem; } .showcase-text p { font-size: 0.95rem; word-break: keep-all; }
+}
